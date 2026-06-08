@@ -1,0 +1,49 @@
+{
+  "id": "unigateway",
+  "name": "UniGateway",
+  "description": "UniGateway LLM provider — Multi-provider LLM aggregator",
+  "version": "1.0.0",
+  "providers": ["unigateway"],
+  "modelSupport": {
+    "modelPrefixes": ["unigateway/"]
+  },
+  "providerAuthEnvVars": {
+    "unigateway": ["UNIGATEWAY_API_KEY"]
+  },
+  "setup": {
+    "providers": [
+      {
+        "id": "unigateway",
+        "authMethods": ["api-key"],
+        "envVars": ["UNIGATEWAY_API_KEY"]
+      }
+    ]
+  },
+  "providerAuthChoices": [
+    {
+      "provider": "unigateway",
+      "method": "api-key",
+      "choiceId": "unigateway-api-key",
+      "choiceLabel": "UniGateway API key",
+      "groupId": "unigateway",
+      "groupLabel": "UniGateway",
+      "groupHint": "API key",
+      "optionKey": "unigatewayApiKey",
+      "cliFlag": "--unigateway-api-key",
+      "cliOption": "--unigateway-api-key <key>",
+      "cliDescription": "UniGateway API key"
+    }
+  ],
+  "uiHints": {
+    "apiKey": {
+      "label": "UniGateway API key",
+      "placeholder": "sk-...",
+      "sensitive": true
+    }
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}
