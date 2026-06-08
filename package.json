@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "UniGateway LLM provider plugin for OpenClaw — Multi-provider LLM aggregator",
   "license": "MIT",
+  "author": "UniGateway",
   "type": "module",
   "keywords": [
     "openclaw",
