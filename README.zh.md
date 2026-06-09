@@ -12,11 +12,6 @@ openclaw plugins install clawhub:@unigateway/openclaw-unigateway-provider
 openclaw gateway restart
 ```
 
-**从 npm 安装：**
-```bash
-openclaw plugins install @unigateway/openclaw-unigateway-provider
-```
-
 **本地开发：**
 ```bash
 openclaw plugins install -l /path/to/openclaw-unigateway
@@ -27,7 +22,7 @@ openclaw plugins install -l /path/to/openclaw-unigateway
 1. 从 [UniGateway 仪表板](https://unigateway.ai/dashboard/api-keys) 获取 API 密钥
 2. 设置插件：
 ```bash
-openclaw onboard --unigateway-api-key $UNIGATEWAY_API_KEY
+openclaw onboard --unigateway-api-key "$UNIGATEWAY_API_KEY" --auth-choice unigateway-api-key --flow manual --accept-risk --non-interactive
 ```
 
 或设置环境变量：
@@ -49,10 +44,10 @@ openclaw chat -m unigateway/gemini-3.1-pro-preview "你好"
 
 | 组件 | 说明 |
 |------|------|
-| **传输协议** | OpenAI 兼容 API，地址为 `https://unigateway.ai/api` |
+| **传输协议** | OpenAI 兼容 API，地址为 `https://unigateway.ai/v1` |
 | **模型路由** | `unigateway/<model-id>` 前缀通过插件路由，后缀转发至 UniGateway |
 | **身份验证** | 单个 `UNIGATEWAY_API_KEY` 环境变量 |
-| **模型发现** | 从 `https://api.unigateway.ai/api/models` 动态获取目录，内存缓存 |
+| **模型发现** | 从 `https://unigateway.ai/models` 动态获取目录，内存缓存 |
 
 ## 要求
 

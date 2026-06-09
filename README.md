@@ -12,11 +12,6 @@ openclaw plugins install clawhub:@unigateway/openclaw-unigateway-provider
 openclaw gateway restart
 ```
 
-**From npm:**
-```bash
-openclaw plugins install @unigateway/openclaw-unigateway-provider
-```
-
 **Local development:**
 ```bash
 openclaw plugins install -l /path/to/openclaw-unigateway
@@ -27,7 +22,7 @@ openclaw plugins install -l /path/to/openclaw-unigateway
 1. Get your API key from [UniGateway Dashboard](https://unigateway.ai/dashboard/api-keys)
 2. Set up the plugin:
 ```bash
-openclaw onboard --unigateway-api-key $UNIGATEWAY_API_KEY
+openclaw onboard --unigateway-api-key "$UNIGATEWAY_API_KEY" --auth-choice unigateway-api-key --flow manual --accept-risk --non-interactive
 ```
 
 Or set the environment variable:
@@ -49,10 +44,10 @@ Available models are discovered dynamically; if the API is unreachable, a static
 
 | Component | Details |
 |-----------|---------|
-| **Transport** | OpenAI-compatible API at `https://unigateway.ai/api` |
+| **Transport** | OpenAI-compatible API at `https://unigateway.ai/v1` |
 | **Model Routing** | `unigateway/<model-id>` prefix routes through plugin, suffix forwarded to UniGateway |
 | **Authentication** | Single `UNIGATEWAY_API_KEY` environment variable |
-| **Model Discovery** | Dynamic catalog from `https://api.unigateway.ai/api/models` with in-memory cache |
+| **Model Discovery** | Dynamic catalog from `https://unigateway.ai/models` with in-memory cache |
 
 ## Requirements
 

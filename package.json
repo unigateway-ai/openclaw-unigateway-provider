@@ -14,13 +14,6 @@
     "provider"
   ],
   "homepage": "https://unigateway.ai",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/your-org/openclaw-unigateway-provider.git"
-  },
-  "bugs": {
-    "url": "https://github.com/your-org/openclaw-unigateway-provider/issues"
-  },
   "files": [
     "dist/",
     "index.ts",
